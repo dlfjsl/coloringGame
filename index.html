@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="색칠놀이">
+<link rel="manifest" href="manifest.json">
+<title>색칠놀이</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:linear-gradient(#2fb0e0,#8ee3e6)}
+.scr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2vmin;padding:2vmin}
+.scr[hidden]{display:none}
+h1{position:absolute;top:2vmin;left:0;right:0;text-align:center;margin:0;font-size:7vmin;color:#fff;text-shadow:0 .6vmin 0 #0006}
+.card{flex:1;max-width:30vw;aspect-ratio:1;border:0;border-radius:6vmin;font-size:5vmin;font-weight:800;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 1vmin 0 #0004}
+.card b{font-size:16vmin;line-height:1.1}
+.card:active,.tile:active{transform:scale(.95)}
+.tile{width:26vw;max-width:60vh;aspect-ratio:1;border:1.5vmin solid;border-radius:4vmin;background:#fff;padding:0;overflow:hidden}
+.tile svg{width:100%;height:100%;display:block}
+.btn{width:15vmin;height:15vmin;border:.6vmin solid #000a;border-radius:3vmin;font-size:8vmin;color:#fff;background:#13a7c4;padding:0}
+.btn:active{transform:scale(.92)}
+#back{position:absolute;top:2vmin;left:2vmin;width:12vmin;height:12vmin;font-size:7vmin}
+#paint{padding:0;gap:0;justify-content:space-between}
+.side{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:3vmin;height:100%;width:22vmin}
+#cv{flex:1;height:100%;max-width:100vh;background:#fff;display:flex}
+#cv svg{width:100%;height:100%}
+#pal{display:flex;flex-direction:column;height:100%;width:14vmin;border-left:.6vmin solid #000}
+#pal i{flex:1;display:block}
+#pal i.on{outline:1vmin solid #000;outline-offset:-1vmin;box-shadow:inset 0 0 0 2vmin #fff8}
+svg path,svg ellipse,svg circle,svg rect,svg polygon{fill:#fff;stroke:#222;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+svg .d{fill:none;pointer-events:none}
+svg .k{fill:#222;pointer-events:none}
+svg .w{fill:#fff;stroke:none;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="scr" id="home"></div>
+<div class="scr" id="gal" hidden></div>
+<div class="scr" id="paint" hidden>
+  <div class="side"><button class="btn" id="ok" style="background:#8bd000">✔</button><div><button class="btn" id="clr" style="background:#999">🗑</button><br><br><button class="btn" id="und">↩</button></div></div>
+  <div id="cv"></div>
+  <div id="pal"></div>
+</div>
+<script>
+const STAR='200,12 208,32 230,32 213,45 220,66 200,53 180,66 187,45 170,32 192,32';
+// 그림은 viewBox 400x400. class d=선(칠 불가), k=검정 장식, w=흰 반짝임
+const EYE=(x,y,r=12)=>`<circle class="k" cx="${x}" cy="${y}" r="${r}"/><circle class="w" cx="${x+r/3}" cy="${y-r/3}" r="${r/3.2}"/>`;
+const CATS=[
+{n:'동물',e:'🐱',c:'#8bc34a',items:[
+// 고양이
+`<path d="M270 330C360 340 380 260 340 220C320 250 340 300 270 300Z"/><ellipse cx="200" cy="310" rx="75" ry="65"/><ellipse cx="200" cy="325" rx="38" ry="42"/><ellipse cx="160" cy="372" rx="26" ry="14"/><ellipse cx="240" cy="372" rx="26" ry="14"/><path d="M105 140L115 45L190 100Z"/><path d="M295 140L285 45L210 100Z"/><ellipse cx="200" cy="170" rx="112" ry="95"/><ellipse cx="200" cy="205" rx="42" ry="30"/>${EYE(155,160,13)}${EYE(245,160,13)}<path class="k" d="M190 188L210 188L200 200Z"/><path class="d" d="M200 200V210M200 210Q185 222 172 212M200 210Q215 222 228 212M160 205L110 195M160 215L110 222M240 205L290 195M240 215L290 222M200 78V108M170 84L176 108M230 84L224 108"/>`,
+// 토끼
+`<ellipse cx="150" cy="75" rx="32" ry="68"/><ellipse cx="250" cy="75" rx="32" ry="68"/><ellipse cx="150" cy="82" rx="14" ry="40"/><ellipse cx="250" cy="82" rx="14" ry="40"/><circle cx="305" cy="345" r="28"/><ellipse cx="200" cy="320" rx="78" ry="68"/><ellipse cx="200" cy="330" rx="40" ry="42"/><ellipse cx="155" cy="382" rx="30" ry="13"/><ellipse cx="245" cy="382" rx="30" ry="13"/><ellipse cx="200" cy="195" rx="105" ry="88"/><ellipse cx="200" cy="225" rx="40" ry="28"/>${EYE(160,188)}${EYE(240,188)}<ellipse class="k" cx="200" cy="210" rx="9" ry="6"/><path class="d" d="M200 216V226M200 226Q188 236 177 228M200 226Q212 236 223 228"/>`,
+// 물고기
+`<path d="M285 200L375 135L375 265Z"/><path d="M150 135Q190 65 245 140Z"/><path d="M170 262Q200 330 235 258Z"/><ellipse cx="190" cy="200" rx="115" ry="80"/><circle cx="60" cy="110" r="16"/><circle cx="35" cy="65" r="10"/><circle cx="85" cy="55" r="8"/>${EYE(125,185)}<path class="d" d="M235 150Q262 200 235 250M80 215Q95 226 110 218M165 165q14 14 0 28M165 210q14 14 0 28M200 185q14 14 0 28"/>`]},
+{n:'이동수단',e:'🚗',c:'#ff8a50',items:[
+// 자동차
+`<path d="M110 220L145 150Q150 140 165 140L240 140Q255 140 262 150L295 220Z"/><path d="M40 255Q40 220 75 217L325 217Q360 220 360 255L360 295L40 295Z"/><path d="M128 212L154 158L195 158L195 212Z"/><path d="M210 212L210 158L238 158L270 212Z"/><circle cx="338" cy="248" r="13"/><rect x="35" y="290" width="330" height="18" rx="9"/><circle cx="110" cy="305" r="40"/><circle cx="290" cy="305" r="40"/><circle cx="110" cy="305" r="15"/><circle cx="290" cy="305" r="15"/><path class="d" d="M202 217V285"/>`,
+// 로켓
+`<path d="M170 320Q200 392 230 320Z"/><path d="M150 250L95 335L160 312Z"/><path d="M250 250L305 335L240 312Z"/><path d="M200 30C270 90 280 200 260 320L140 320C120 200 130 90 200 30Z"/><circle cx="200" cy="160" r="38"/><circle cx="200" cy="160" r="22"/><polygon transform="translate(-130 70) scale(.9)" points="${STAR}"/><polygon transform="translate(190 100) scale(.7)" points="${STAR}"/><polygon transform="translate(-80 250) scale(.6)" points="${STAR}"/><path class="d" d="M140 260L260 260M143 285L257 285"/>`,
+// 배
+`<circle cx="330" cy="75" r="36"/><path d="M205 55L205 250L330 250Z"/><path d="M190 95L190 250L80 250Z"/><rect x="190" y="45" width="15" height="210"/><path d="M205 45L255 62L205 79Z"/><path d="M55 250L345 250L305 322L95 322Z"/><circle cx="150" cy="283" r="14"/><circle cx="200" cy="283" r="14"/><circle cx="250" cy="283" r="14"/><path d="M20 335q22 -20 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0L380 392L20 392Z"/>`]},
+{n:'곤충',e:'🐞',c:'#d4c800',items:[
+// 무당벌레
+`<ellipse cx="200" cy="235" rx="120" ry="115"/><ellipse cx="200" cy="120" rx="75" ry="55"/><circle cx="140" cy="235" r="24"/><circle cx="260" cy="235" r="24"/><circle cx="150" cy="305" r="17"/><circle cx="250" cy="305" r="17"/><circle cx="200" cy="205" r="14"/>${EYE(172,112,10)}${EYE(228,112,10)}<path class="d" d="M185 140Q200 153 215 140M175 75Q160 40 135 40M225 75Q240 40 265 40M200 262V348M82 195L48 172M80 240L42 244M95 290L60 315M318 195L352 172M320 240L358 244M305 290L340 315"/><circle class="k" cx="135" cy="40" r="7"/><circle class="k" cx="265" cy="40" r="7"/>`,
+// 나비
+`<path d="M195 190C140 60 40 70 50 160C55 215 140 220 195 200Z"/><path d="M205 190C260 60 360 70 350 160C345 215 260 220 205 200Z"/><path d="M195 205C130 215 70 240 90 310C110 350 180 320 195 250Z"/><path d="M205 205C270 215 330 240 310 310C290 350 220 320 205 250Z"/><circle cx="120" cy="135" r="25"/><circle cx="280" cy="135" r="25"/><circle cx="140" cy="285" r="18"/><circle cx="260" cy="285" r="18"/><ellipse cx="200" cy="225" rx="16" ry="75"/><circle cx="200" cy="140" r="24"/>${EYE(192,136,5)}${EYE(210,136,5)}<path class="d" d="M193 112Q180 70 158 55M207 112Q220 70 242 55M192 150Q200 157 208 150"/>`,
+// 달팽이
+`<path d="M30 345Q30 298 75 293L360 293Q390 345 340 345Z"/><path d="M75 293Q55 225 90 195Q125 180 140 205Q152 250 152 293Z"/><circle cx="262" cy="190" r="100"/><circle cx="262" cy="190" r="68"/><circle cx="262" cy="190" r="38"/><circle cx="80" cy="115" r="17"/><circle cx="120" cy="112" r="17"/><circle class="k" cx="80" cy="115" r="7"/><circle class="k" cx="120" cy="112" r="7"/><path class="d" d="M92 195L82 132M122 192L120 129M100 240Q115 255 132 240"/>`]},
+{n:'크리스마스',e:'🎄',c:'#e53935',items:[
+// 눈사람
+`<circle cx="200" cy="305" r="82"/><circle cx="200" cy="195" r="62"/><circle cx="200" cy="108" r="46"/><rect x="165" y="12" width="70" height="52" rx="6"/><rect x="165" y="40" width="70" height="14"/><rect x="140" y="58" width="120" height="14" rx="7"/><path d="M150 150Q200 178 250 150L252 172Q200 198 148 172Z"/><path d="M225 175L248 238L274 228L250 166Z"/><path d="M200 112L248 121L200 128Z"/><circle class="k" cx="185" cy="98" r="6"/><circle class="k" cx="215" cy="98" r="6"/><circle class="k" cx="180" cy="130" r="3.5"/><circle class="k" cx="190" cy="136" r="3.5"/><circle class="k" cx="210" cy="136" r="3.5"/><circle class="k" cx="220" cy="130" r="3.5"/><circle class="k" cx="200" cy="268" r="8"/><circle class="k" cx="200" cy="305" r="8"/><circle class="k" cx="200" cy="342" r="8"/><path class="d" style="stroke-width:8" d="M142 195L75 155M95 165L80 138M105 172L78 180M258 195L325 155M305 165L320 138M295 172L322 180"/>`,
+// 트리
+`<rect x="175" y="320" width="50" height="62"/><path d="M200 200L70 335L330 335Z"/><path d="M200 120L95 250L305 250Z"/><path d="M200 55L125 160L275 160Z"/><polygon points="${STAR}" transform="translate(0 -2)"/><circle cx="190" cy="130" r="10"/><circle cx="160" cy="215" r="12"/><circle cx="245" cy="190" r="12"/><circle cx="200" cy="255" r="12"/><circle cx="140" cy="305" r="14"/><circle cx="258" cy="298" r="14"/><circle cx="205" cy="312" r="12"/>`,
+// 선물
+`<path d="M200 145C150 55 80 85 110 128C125 150 170 150 200 145Z"/><path d="M200 145C250 55 320 85 290 128C275 150 230 150 200 145Z"/><rect x="80" y="195" width="240" height="170"/><rect x="65" y="148" width="270" height="55" rx="6"/><rect x="175" y="203" width="50" height="162"/><rect x="175" y="148" width="50" height="55"/><circle cx="200" cy="142" r="18"/><circle cx="125" cy="255" r="12"/><circle cx="125" cy="320" r="12"/><circle cx="275" cy="255" r="12"/><circle cx="275" cy="320" r="12"/>`]}
+];
+const COLORS=['#ffffff','#ffd9a8','#c68a5e','#7a4a2b','#ff9aa2','#ff2d2d','#ff6a00','#ffc400','#ffee00','#bfe000','#2eb82e','#006400','#00b894','#7fe5ff','#1e90ff','#1a1aa6','#9b59ff','#ff5ccf','#9a9a9a','#222222'];
+
+const $=s=>document.querySelector(s), screens=['home','gal','paint'];
+const show=n=>screens.forEach(s=>$('#'+s).hidden=s!==n);
+const saved=JSON.parse(localStorage.getItem('coloring')||'{}');
+const shapes=s=>[...s.children].filter(e=>!e.matches('.d,.k,.w'));
+function mk(id,body){
+  const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 400 400">${body}</svg>`;
+  const s=d.firstChild, sh=shapes(s);
+  (saved[id]||[]).forEach((c,i)=>{if(c&&sh[i])sh[i].style.fill=c});
+  return s;
+}
+const mkBtn=(cls,txt,fn,css='')=>{const b=document.createElement('button');b.className=cls;b.innerHTML=txt;b.style.cssText=css;b.onclick=fn;return b};
+
+function home(){
+  const h=$('#home');h.innerHTML='<h1>무엇을 칠할까요?</h1>';
+  CATS.forEach((c,i)=>h.append(mkBtn('card',`<b>${c.e}</b>${c.n}`,()=>gallery(i),`background:${c.c}`)));
+  show('home');
+}
+function gallery(ci){
+  const g=$('#gal'),c=CATS[ci];g.innerHTML='';
+  g.append(mkBtn('btn','⬅',home,'position:absolute;top:2vmin;left:2vmin;width:12vmin;height:12vmin;font-size:6vmin'));
+  c.items.forEach((body,i)=>{
+    const b=mkBtn('tile','',()=>paint(ci,i),`border-color:${c.c}`);
+    b.append(mk(ci+'-'+i,body));g.append(b);
+  });
+  show('gal');
+}
+let cur=COLORS[5],hist=[],pid,psvg;
+function paint(ci,i){
+  pid=ci+'-'+i;hist=[];psvg=mk(pid,CATS[ci].items[i]);
+  $('#cv').replaceChildren(psvg);
+  $('#ok').onclick=()=>gallery(ci);
+  show('paint');
+}
+const persist=()=>{saved[pid]=shapes(psvg).map(e=>e.style.fill);localStorage.setItem('coloring',JSON.stringify(saved))};
+$('#cv').addEventListener('click',e=>{
+  const t=e.target;if(!shapes(psvg).includes(t))return;
+  hist.push([t,t.style.fill]);t.style.fill=cur;persist();
+});
+$('#und').onclick=()=>{const h=hist.pop();if(h){h[0].style.fill=h[1];persist()}};
+$('#clr').onclick=()=>{if(confirm('다 지울까요?')){shapes(psvg).forEach(e=>e.style.fill='');hist=[];persist()}};
+COLORS.forEach(c=>{
+  const i=document.createElement('i');i.style.background=c;
+  i.onclick=()=>{cur=c;document.querySelectorAll('#pal i').forEach(x=>x.classList.toggle('on',x===i))};
+  if(c===cur)i.className='on';$('#pal').append(i);
+});
+home();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
