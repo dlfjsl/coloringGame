@@ -80,7 +80,8 @@ const CATS=[
 `<path d="M200 145C150 55 80 85 110 128C125 150 170 150 200 145Z"/><path d="M200 145C250 55 320 85 290 128C275 150 230 150 200 145Z"/><rect x="80" y="195" width="240" height="170"/><rect x="65" y="148" width="270" height="55" rx="6"/><rect x="175" y="203" width="50" height="162"/><rect x="175" y="148" width="50" height="55"/><circle cx="200" cy="142" r="18"/><circle cx="125" cy="255" r="12"/><circle cx="125" cy="320" r="12"/><circle cx="275" cy="255" r="12"/><circle cx="275" cy="320" r="12"/>`]}
 ];
 const COLORS=['#ffffff','#ffd9a8','#c68a5e','#7a4a2b','#ff9aa2','#ff2d2d','#ff6a00','#ffc400','#ffee00','#bfe000','#2eb82e','#006400','#00b894','#7fe5ff','#1e90ff','#1a1aa6','#9b59ff','#ff5ccf','#9a9a9a','#222222'];
-
+const NAMES=['White','Peach','Light brown','Brown','Light pink','Red','Orange','Gold','Yellow','Lime','Green','Dark green','Turquoise','Sky blue','Blue','Navy','Purple','Hot pink','Gray','Black'];
+const say=t=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
 const $=s=>document.querySelector(s), screens=['home','gal','paint'];
 const show=n=>screens.forEach(s=>$('#'+s).hidden=s!==n);
 const saved=JSON.parse(localStorage.getItem('coloring')||'{}');
@@ -121,9 +122,9 @@ $('#cv').addEventListener('click',e=>{
 });
 $('#und').onclick=()=>{const h=hist.pop();if(h){h[0].style.fill=h[1];persist()}};
 $('#clr').onclick=()=>{if(confirm('다 지울까요?')){shapes(psvg).forEach(e=>e.style.fill='');hist=[];persist()}};
-COLORS.forEach(c=>{
+COLORS.forEach((c,n)=>{
   const i=document.createElement('i');i.style.background=c;
-  i.onclick=()=>{cur=c;document.querySelectorAll('#pal i').forEach(x=>x.classList.toggle('on',x===i))};
+  i.onclick=()=>{cur=c;say(NAMES[n]);document.querySelectorAll('#pal i').forEach(x=>x.classList.toggle('on',x===i))};
   if(c===cur)i.className='on';$('#pal').append(i);
 });
 home();
