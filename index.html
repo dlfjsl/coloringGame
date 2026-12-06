@@ -32,6 +32,7 @@ h1{position:absolute;top:2vmin;left:0;right:0;text-align:center;margin:0;font-si
 #pal i{flex:1;display:block}
 #pal i.on{outline:1vmin solid #000;outline-offset:-1vmin;box-shadow:inset 0 0 0 2vmin #fff8}
 svg path,svg ellipse,svg circle,svg rect,svg polygon{fill:#fff;stroke:#222;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+#say{position:fixed;top:2vmin;left:50%;transform:translateX(-50%);padding:1vmin 4vmin;border-radius:4vmin;background:#000a;color:#fff;font-size:7vmin;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none}
 svg .d{fill:none;pointer-events:none}
 svg .k{fill:#222;pointer-events:none}
 svg .w{fill:#fff;stroke:none;pointer-events:none}
@@ -44,7 +45,7 @@ svg .w{fill:#fff;stroke:none;pointer-events:none}
   <div class="side"><button class="btn" id="ok" style="background:#8bd000">✔</button><div><button class="btn" id="clr" style="background:#999">🗑</button><br><br><button class="btn" id="und">↩</button></div></div>
   <div id="cv"></div>
   <div id="pal"></div>
-</div>
+</div><div id="say"></div>
 <script>
 const STAR='200,12 208,32 230,32 213,45 220,66 200,53 180,66 187,45 170,32 192,32';
 // 그림은 viewBox 400x400. class d=선(칠 불가), k=검정 장식, w=흰 반짝임
@@ -81,7 +82,11 @@ const CATS=[
 ];
 const COLORS=['#ffffff','#ffd9a8','#c68a5e','#7a4a2b','#ff9aa2','#ff2d2d','#ff6a00','#ffc400','#ffee00','#bfe000','#2eb82e','#006400','#00b894','#7fe5ff','#1e90ff','#1a1aa6','#9b59ff','#ff5ccf','#9a9a9a','#222222'];
 const NAMES=['White','Peach','Light brown','Brown','Light pink','Red','Orange','Gold','Yellow','Lime','Green','Dark green','Turquoise','Sky blue','Blue','Navy','Purple','Hot pink','Gray','Black'];
-const say=t=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
+let tm;const say=t=>{
+  const L=$('#say');L.textContent=t;L.style.opacity=1;clearTimeout(tm);tm=setTimeout(()=>L.style.opacity=0,1200);
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;
+  // iOS drops speak() right after cancel(), so only cancel when something is playing and wait a beat
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(()=>speechSynthesis.speak(u),80)}else speechSynthesis.speak(u)};
 const $=s=>document.querySelector(s), screens=['home','gal','paint'];
 const show=n=>screens.forEach(s=>$('#'+s).hidden=s!==n);
 const saved=JSON.parse(localStorage.getItem('coloring')||'{}');
