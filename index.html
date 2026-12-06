@@ -14,12 +14,13 @@ html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;font-fa
   background:linear-gradient(#2fb0e0,#8ee3e6)}
 .scr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2vmin;padding:2vmin}
 .scr[hidden]{display:none}
-h1{position:absolute;top:2vmin;left:0;right:0;text-align:center;margin:0;font-size:7vmin;color:#fff;text-shadow:0 .6vmin 0 #0006}
-.card{flex:1;max-width:30vw;aspect-ratio:1;border:0;border-radius:6vmin;font-size:5vmin;font-weight:800;color:#fff;
+h1{position:absolute;top:1vmin;left:0;right:0;text-align:center;margin:0;font-size:7vmin;color:#fff;text-shadow:0 .6vmin 0 #0006}
+.card{flex:none;width:min(22vw,36vh);aspect-ratio:1;border:0;border-radius:6vmin;font-size:5vmin;font-weight:800;color:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 1vmin 0 #0004}
 .card b{font-size:16vmin;line-height:1.1}
 .card:active,.tile:active{transform:scale(.95)}
-#gal{flex-wrap:wrap;align-content:center;overflow:auto}
+#home,#gal{flex-wrap:wrap;align-content:center}
+#gal{overflow:auto}
 .tile{width:min(24vw,40vh);aspect-ratio:1;border:1.5vmin solid;border-radius:4vmin;background:#fff;padding:0;overflow:hidden}
 .tile svg{width:100%;height:100%;display:block}
 .btn{width:15vmin;height:15vmin;border:.6vmin solid #000a;border-radius:3vmin;font-size:8vmin;color:#fff;background:#13a7c4;padding:0}
@@ -107,6 +108,36 @@ const MORE=[[
 // 쿠키맨
 `<path d="M200 70C150 70 130 110 150 145C140 150 100 140 70 165C45 185 60 225 95 220C115 218 135 205 150 200C148 225 140 260 115 300C100 330 125 365 155 355C175 345 190 330 200 320C210 330 225 345 245 355C275 365 300 330 285 300C260 260 252 225 250 200C265 205 285 218 305 220C340 225 355 185 330 165C300 140 260 150 250 145C270 110 250 70 200 70Z"/>${EYE(180,105,8)}${EYE(220,105,8)}<path class="d" d="M180 125Q200 142 220 125"/><path d="M200 152L168 140L168 164ZM200 152L232 140L232 164Z"/><circle cx="200" cy="195" r="10"/><circle cx="200" cy="235" r="10"/><circle cx="200" cy="275" r="10"/>`]];
 MORE.forEach((m,i)=>CATS[i].items.push(...m));
+CATS.push(
+{n:'과일',e:'🍎',c:'#ef5350',items:[
+// 사과
+`<path d="M190 118Q195 72 215 45L234 56Q218 82 216 118Z"/><path d="M200 112C150 72 60 100 70 210C78 300 140 370 200 345C260 370 322 300 330 210C340 100 250 72 200 112Z"/><path d="M225 72C250 20 310 25 322 45C302 85 255 92 225 72Z"/>${EYE(160,215,13)}${EYE(240,215,13)}<path class="d" d="M170 265Q200 292 230 265M100 160Q95 195 108 232"/>`,
+// 딸기
+`<path class="d" d="M200 125V90"/><path d="M200 372C100 332 55 235 78 172C98 122 302 122 322 172C345 235 300 332 200 372Z"/><path d="M200 140L150 85L182 108L200 50L218 108L250 85Z"/><ellipse class="k" cx="130" cy="185" rx="6" ry="9"/><ellipse class="k" cx="270" cy="185" rx="6" ry="9"/><ellipse class="k" cx="105" cy="235" rx="6" ry="9"/><ellipse class="k" cx="295" cy="235" rx="6" ry="9"/><ellipse class="k" cx="150" cy="318" rx="6" ry="9"/><ellipse class="k" cx="250" cy="318" rx="6" ry="9"/><ellipse class="k" cx="200" cy="340" rx="6" ry="9"/>${EYE(165,220,12)}${EYE(235,220,12)}<path class="d" d="M178 262Q200 285 222 262"/>`,
+// 수박
+`<path d="M20 110A180 180 0 0 0 380 110Z"/><path d="M52 110A148 148 0 0 0 348 110Z"/><ellipse class="k" cx="105" cy="160" rx="7" ry="11"/><ellipse class="k" cx="295" cy="160" rx="7" ry="11"/><ellipse class="k" cx="145" cy="235" rx="7" ry="11"/><ellipse class="k" cx="255" cy="235" rx="7" ry="11"/><ellipse class="k" cx="200" cy="262" rx="7" ry="11"/>${EYE(165,165,12)}${EYE(235,165,12)}<path class="d" d="M178 205Q200 228 222 205"/>`]},
+{n:'바다',e:'🐳',c:'#1e88e5',items:[
+// 고래
+`<path d="M310 235Q365 235 388 165Q352 180 335 158Q332 190 295 205Z"/><ellipse cx="190" cy="255" rx="150" ry="95"/><circle cx="110" cy="50" r="12"/><circle cx="65" cy="80" r="9"/><circle cx="230" cy="55" r="11"/>${EYE(105,240,13)}<path class="d" d="M150 165Q125 115 95 105M150 165Q165 112 195 100M70 282Q100 302 140 288M95 310Q190 345 290 300"/>`,
+// 문어
+`<path d="M95 170C60 230 40 300 70 350C95 380 120 340 120 310C125 345 140 375 165 360C185 345 180 300 185 270C190 300 195 345 215 360C240 375 262 345 270 310C280 340 305 380 330 350C360 300 340 230 305 170Z"/><ellipse cx="200" cy="130" rx="108" ry="95"/><circle cx="150" cy="80" r="11"/><circle cx="200" cy="62" r="11"/><circle cx="250" cy="80" r="11"/>${EYE(160,130,15)}${EYE(240,130,15)}<path class="d" d="M175 172Q200 192 225 172"/>`,
+// 불가사리
+`<polygon points="200,40 244,149 362,158 271,233 300,348 200,285 100,348 129,233 38,158 156,149"/>${EYE(175,198,11)}${EYE(225,198,11)}<path class="d" d="M180 232Q200 250 220 232"/><circle class="k" cx="200" cy="95" r="6"/><circle class="k" cx="320" cy="165" r="6"/><circle class="k" cx="80" cy="165" r="6"/><circle class="k" cx="282" cy="300" r="6"/><circle class="k" cx="118" cy="300" r="6"/>`]},
+{n:'공룡',e:'🦖',c:'#43a047',items:[
+// 스테고사우루스
+`<path d="M80 250C40 250 20 272 10 305C40 308 72 302 90 290Z"/><rect x="115" y="315" width="42" height="58" rx="15"/><rect x="235" y="315" width="42" height="58" rx="15"/><path d="M90 225L100 145L140 195Z"/><path d="M135 205L160 120L195 185Z"/><path d="M185 195L215 105L250 190Z"/><path d="M240 195L275 120L300 205Z"/><path d="M290 215L322 150L325 228Z"/><ellipse cx="200" cy="262" rx="140" ry="76"/><ellipse cx="342" cy="268" rx="48" ry="36"/><circle cx="150" cy="272" r="13"/><circle cx="215" cy="292" r="15"/><circle cx="262" cy="258" r="13"/>${EYE(352,255,9)}<path class="d" d="M322 285Q345 297 372 280"/>`,
+// 알에서 나온 아기 공룡
+`<path d="M148 105L168 52L196 92Z"/><path d="M196 92L218 40L244 92Z"/><path d="M244 92L268 58L282 118Z"/><ellipse cx="200" cy="175" rx="98" ry="88"/><path d="M60 270L95 232L130 272L165 232L200 272L235 232L270 272L305 232L340 270Q340 372 200 382Q60 372 60 270Z"/><circle cx="130" cy="322" r="15"/><circle cx="250" cy="338" r="15"/><circle cx="195" cy="330" r="12"/>${EYE(162,160,13)}${EYE(238,160,13)}<ellipse class="k" cx="185" cy="188" rx="4" ry="5"/><ellipse class="k" cx="215" cy="188" rx="4" ry="5"/><path class="d" d="M168 208Q200 232 232 208"/>`,
+// 목긴 공룡
+`<path d="M95 285C50 285 25 315 10 345C55 345 95 325 110 305Z"/><rect x="95" y="320" width="40" height="55" rx="14"/><rect x="195" y="320" width="40" height="55" rx="14"/><path d="M215 270C240 195 250 140 255 80L312 86C302 160 292 230 272 300Z"/><ellipse cx="170" cy="290" rx="110" ry="62"/><ellipse cx="312" cy="62" rx="52" ry="32"/><circle cx="125" cy="285" r="14"/><circle cx="180" cy="308" r="12"/>${EYE(328,55,9)}<path class="d" d="M310 78Q328 88 350 76"/>`]},
+{n:'꽃',e:'🌻',c:'#ec407a',items:[
+// 해바라기
+`<rect x="190" y="200" width="22" height="190"/><path d="M212 300C260 250 320 270 330 290C300 330 240 335 212 300Z"/><path d="M190 335C140 285 80 305 70 325C100 365 160 370 190 335Z"/>${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="200" cy="55" rx="28" ry="50" transform="rotate(${a} 200 150)"/>`).join('')}<circle cx="200" cy="150" r="58"/>${EYE(180,140,8)}${EYE(220,140,8)}<path class="d" d="M180 165Q200 183 220 165"/>`,
+// 튤립
+`<rect x="190" y="215" width="20" height="170"/><path d="M200 380C130 330 120 270 140 250C190 280 205 330 200 380Z"/><path d="M200 380C270 330 280 270 260 250C210 280 195 330 200 380Z"/><path d="M118 80L172 130L178 215C140 212 103 170 118 80Z"/><path d="M282 80L228 130L222 215C260 212 297 170 282 80Z"/><path d="M200 62C232 100 247 160 226 218L174 218C153 160 168 100 200 62Z"/>${EYE(186,168,7)}${EYE(214,168,7)}<path class="d" d="M188 190Q200 202 212 190"/>`,
+// 데이지 화분
+`<rect x="190" y="215" width="20" height="100"/><path d="M210 280C250 240 300 250 305 265C285 300 240 305 210 280Z"/>${[0,60,120,180,240,300].map(a=>{const r=a*Math.PI/180;return `<circle cx="${200+72*Math.cos(r)}" cy="${125+72*Math.sin(r)}" r="42"/>`}).join('')}<circle cx="200" cy="125" r="38"/>${EYE(186,118,7)}${EYE(214,118,7)}<path class="d" d="M188 138Q200 150 212 138"/><path d="M130 325L270 325L250 388L150 388Z"/><rect x="120" y="308" width="160" height="22" rx="8"/>`]}
+);
 const COLORS=['#ffffff','#ffd9a8','#c68a5e','#7a4a2b','#ff9aa2','#ff2d2d','#ff6a00','#ffc400','#ffee00','#bfe000','#2eb82e','#006400','#00b894','#7fe5ff','#1e90ff','#1a1aa6','#9b59ff','#ff5ccf','#9a9a9a','#222222'];
 const NAMES=['White','Peach','Light brown','Brown','Light pink','Red','Orange','Gold','Yellow','Lime','Green','Dark green','Turquoise','Sky blue','Blue','Navy','Purple','Hot pink','Gray','Black'];
 let tm;const say=t=>{
