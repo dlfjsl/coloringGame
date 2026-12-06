@@ -19,7 +19,8 @@ h1{position:absolute;top:2vmin;left:0;right:0;text-align:center;margin:0;font-si
   display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 1vmin 0 #0004}
 .card b{font-size:16vmin;line-height:1.1}
 .card:active,.tile:active{transform:scale(.95)}
-.tile{width:26vw;max-width:60vh;aspect-ratio:1;border:1.5vmin solid;border-radius:4vmin;background:#fff;padding:0;overflow:hidden}
+#gal{flex-wrap:wrap;align-content:center;overflow:auto}
+.tile{width:min(24vw,40vh);aspect-ratio:1;border:1.5vmin solid;border-radius:4vmin;background:#fff;padding:0;overflow:hidden}
 .tile svg{width:100%;height:100%;display:block}
 .btn{width:15vmin;height:15vmin;border:.6vmin solid #000a;border-radius:3vmin;font-size:8vmin;color:#fff;background:#13a7c4;padding:0}
 .btn:active{transform:scale(.92)}
@@ -80,6 +81,32 @@ const CATS=[
 // 선물
 `<path d="M200 145C150 55 80 85 110 128C125 150 170 150 200 145Z"/><path d="M200 145C250 55 320 85 290 128C275 150 230 150 200 145Z"/><rect x="80" y="195" width="240" height="170"/><rect x="65" y="148" width="270" height="55" rx="6"/><rect x="175" y="203" width="50" height="162"/><rect x="175" y="148" width="50" height="55"/><circle cx="200" cy="142" r="18"/><circle cx="125" cy="255" r="12"/><circle cx="125" cy="320" r="12"/><circle cx="275" cy="255" r="12"/><circle cx="275" cy="320" r="12"/>`]}
 ];
+const MORE=[[
+// 강아지
+`<path d="M285 330C350 330 370 270 345 245C330 280 320 300 285 300Z"/><ellipse cx="200" cy="315" rx="80" ry="65"/><ellipse cx="200" cy="332" rx="40" ry="38"/><ellipse cx="160" cy="375" rx="26" ry="14"/><ellipse cx="240" cy="375" rx="26" ry="14"/><ellipse cx="200" cy="175" rx="100" ry="90"/><path d="M115 110C60 100 50 190 85 230C110 215 120 160 115 110Z"/><path d="M285 110C340 100 350 190 315 230C290 215 280 160 285 110Z"/><circle cx="152" cy="160" r="27"/><ellipse cx="200" cy="212" rx="48" ry="34"/>${EYE(152,160,11)}${EYE(248,160,11)}<ellipse class="k" cx="200" cy="195" rx="16" ry="11"/><path class="d" d="M200 206V218M200 218Q182 232 166 220M200 218Q218 232 234 220"/>`,
+// 오리
+`<path d="M75 265L25 215L95 235Z"/><path d="M150 360L150 388L112 388Z"/><path d="M235 360L235 388L197 388Z"/><ellipse cx="190" cy="290" rx="130" ry="78"/><circle cx="270" cy="150" r="68"/><path d="M325 150Q385 148 388 175Q345 192 325 178Z"/><path d="M110 275Q165 215 235 275Q180 335 110 275Z"/>${EYE(285,133,10)}`,
+// 돼지
+`<path d="M105 120L100 48L170 95Z"/><path d="M295 120L300 48L230 95Z"/><ellipse cx="200" cy="322" rx="85" ry="62"/><ellipse cx="155" cy="382" rx="24" ry="13"/><ellipse cx="245" cy="382" rx="24" ry="13"/><circle cx="200" cy="175" r="105"/><ellipse cx="200" cy="208" rx="50" ry="36"/>${EYE(155,150)}${EYE(245,150)}<ellipse class="k" cx="183" cy="208" rx="7" ry="10"/><ellipse class="k" cx="217" cy="208" rx="7" ry="10"/><path class="d" d="M290 330C330 318 340 352 318 357C300 360 300 340 314 340"/>`],[
+// 버스
+`<rect x="150" y="86" width="100" height="30" rx="8"/><rect x="30" y="110" width="340" height="190" rx="28"/><rect x="50" y="140" width="65" height="75" rx="8"/><rect x="125" y="140" width="65" height="75" rx="8"/><rect x="200" y="140" width="65" height="75" rx="8"/><rect x="285" y="140" width="65" height="145" rx="8"/><rect x="30" y="232" width="240" height="26"/><circle cx="110" cy="305" r="38"/><circle cx="290" cy="305" r="38"/><circle cx="110" cy="305" r="14"/><circle cx="290" cy="305" r="14"/>`,
+// 열기구
+`<path d="M30 335q0 -30 30 -30q10 -25 40 -15q30 -5 30 45Z"/><path d="M280 255q0 -30 30 -30q10 -25 40 -15q30 -5 30 45Z"/><path d="M200 30C100 30 70 110 100 180C120 225 160 250 170 270L230 270C240 250 280 225 300 180C330 110 300 30 200 30Z"/><ellipse cx="200" cy="140" rx="52" ry="105"/><ellipse cx="200" cy="140" rx="20" ry="100"/><path class="d" d="M175 272L168 328M225 272L232 328M200 272L200 328"/><rect x="160" y="326" width="80" height="14" rx="5"/><path d="M168 340L232 340L224 385L176 385Z"/>`,
+// 기차
+`<circle cx="100" cy="68" r="16"/><circle cx="128" cy="40" r="20"/><rect x="58" y="95" width="80" height="20" rx="8"/><path d="M68 115L128 115L133 175L63 175Z"/><rect x="45" y="172" width="190" height="118" rx="14"/><rect x="200" y="88" width="160" height="24" rx="8"/><rect x="215" y="108" width="130" height="182" rx="10"/><rect x="245" y="135" width="70" height="70" rx="8"/><circle cx="52" cy="232" r="13"/><circle cx="280" cy="310" r="45"/><circle cx="280" cy="310" r="16"/><circle cx="90" cy="325" r="30"/><circle cx="170" cy="325" r="30"/><path class="d" d="M15 360H385"/>`],[
+// 꿀벌
+`<ellipse cx="160" cy="108" rx="45" ry="68" transform="rotate(-25 160 108)"/><ellipse cx="255" cy="108" rx="45" ry="68" transform="rotate(25 255 108)"/><path d="M312 240L362 262L312 285Z"/><ellipse cx="200" cy="262" rx="115" ry="90"/><path d="M235 177L282 199L282 325L235 347Z"/><path d="M155 181L198 172L198 352L155 343Z"/><circle cx="100" cy="240" r="52"/>${EYE(85,232,9)}${EYE(120,232,9)}<path class="d" d="M85 258Q102 272 120 258M80 195Q66 150 42 140M115 192Q125 148 105 125"/><circle class="k" cx="42" cy="140" r="7"/><circle class="k" cx="105" cy="125" r="7"/>`,
+// 애벌레
+`<circle cx="340" cy="320" r="30"/><circle cx="290" cy="330" r="36"/><circle cx="232" cy="330" r="42"/><circle cx="170" cy="318" r="48"/><circle cx="108" cy="255" r="62"/>${EYE(86,245,11)}${EYE(130,245,11)}<path class="d" d="M92 277Q108 294 128 277M85 200Q70 150 45 145M130 198Q145 150 170 140M290 366v14M232 372v14M170 366v14M340 350v12"/><circle class="k" cx="45" cy="145" r="7"/><circle class="k" cx="170" cy="140" r="7"/>`,
+// 잠자리
+`<ellipse cx="115" cy="170" rx="88" ry="28" transform="rotate(-15 115 170)"/><ellipse cx="285" cy="170" rx="88" ry="28" transform="rotate(15 285 170)"/><ellipse cx="120" cy="218" rx="82" ry="25" transform="rotate(10 120 218)"/><ellipse cx="280" cy="218" rx="82" ry="25" transform="rotate(-10 280 218)"/><ellipse cx="200" cy="262" rx="15" ry="125"/><circle cx="200" cy="118" r="36"/>${EYE(186,112,8)}${EYE(214,112,8)}<path class="d" d="M190 132Q200 140 210 132M188 85Q180 58 165 48M212 85Q220 58 235 48M187 200H213M187 235H213M187 270H213M187 305H213M189 340H211"/>`],[
+// 장식 공
+`<rect x="173" y="30" width="54" height="32" rx="6"/><circle cx="200" cy="215" r="152"/><circle cx="200" cy="215" r="108"/><circle cx="200" cy="215" r="58"/><path class="d" d="M190 30V16Q200 3 210 16V30M200 180V250M170 197L230 233M170 233L230 197"/>`,
+// 양말
+`<path d="M140 120L260 120L260 280Q330 290 340 335Q345 365 300 365L215 365Q150 365 140 300Z"/><rect x="125" y="68" width="150" height="62" rx="20"/><polygon transform="translate(40 168) scale(.8)" points="${STAR}"/><circle cx="165" cy="275" r="11"/><circle cx="235" cy="250" r="11"/>`,
+// 쿠키맨
+`<path d="M200 70C150 70 130 110 150 145C140 150 100 140 70 165C45 185 60 225 95 220C115 218 135 205 150 200C148 225 140 260 115 300C100 330 125 365 155 355C175 345 190 330 200 320C210 330 225 345 245 355C275 365 300 330 285 300C260 260 252 225 250 200C265 205 285 218 305 220C340 225 355 185 330 165C300 140 260 150 250 145C270 110 250 70 200 70Z"/>${EYE(180,105,8)}${EYE(220,105,8)}<path class="d" d="M180 125Q200 142 220 125"/><path d="M200 152L168 140L168 164ZM200 152L232 140L232 164Z"/><circle cx="200" cy="195" r="10"/><circle cx="200" cy="235" r="10"/><circle cx="200" cy="275" r="10"/>`]];
+MORE.forEach((m,i)=>CATS[i].items.push(...m));
 const COLORS=['#ffffff','#ffd9a8','#c68a5e','#7a4a2b','#ff9aa2','#ff2d2d','#ff6a00','#ffc400','#ffee00','#bfe000','#2eb82e','#006400','#00b894','#7fe5ff','#1e90ff','#1a1aa6','#9b59ff','#ff5ccf','#9a9a9a','#222222'];
 const NAMES=['White','Peach','Light brown','Brown','Light pink','Red','Orange','Gold','Yellow','Lime','Green','Dark green','Turquoise','Sky blue','Blue','Navy','Purple','Hot pink','Gray','Black'];
 let tm;const say=t=>{
